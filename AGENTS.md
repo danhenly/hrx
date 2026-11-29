@@ -295,3 +295,29 @@ When adding a new data domain (e.g., employees, payroll, leave requests):
 4. **UI**: Create `src/components/forms/<module>/` following the `FormCard` pattern.
 5. **Route**: Add page under `src/app/dashboard/<module>/`.
 6. **Navigation**: Add entry to `data.overview` in `src/components/nav/app-sidebar.tsx`.
+
+---
+
+## Wiki — dated claims (chief-of-staff sessions)
+
+This repo keeps a dated claim store in the Obsidian vault:
+
+    <vault>/Dev/HRX/Wiki/Wiki Index.md   <- canonical, edit this
+    wiki/                                <- GENERATED mirror in this repo, never hand-edit
+
+Vault root is the directory that directly contains `.obsidian/`:
+`/home/hermeswebui/.hermes/home/Documents/Obsidian Vault/DanOS` here, or
+`/mnt/c/Users/DNLPTP/Projects/DanOS/DanOS` under WSL. It is not `.../Obsidian Vault`.
+
+Read `Wiki Index.md` before the first brief or decision of a session. After writing to the
+vault, refresh the mirror:
+
+    ~/.hermes/scripts/danos_wiki_sync.sh "HRX" "$(pwd)"
+
+Scope: the wiki holds specific, checkable facts — stack constraints, deploy decisions, live
+defects — each with a date and a file path. Narrative plans stay in the vault's `Plans/`,
+`Pilot/`, `Operations/` and `Reference/` notes; do not duplicate them here.
+
+This section lives in `AGENTS.md` rather than a separate `.hermes.md` on purpose: only one
+project context file loads per session (`.hermes.md` → `AGENTS.md` → `CLAUDE.md`), so adding
+`.hermes.md` would silently shadow every rule above it.
